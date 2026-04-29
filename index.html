@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omkar Hadole — DVA Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --card: #16161f;
+    --border: #1e1e2e;
+    --accent1: #4fffb0;
+    --accent2: #7c6af7;
+    --accent3: #ff6b6b;
+    --accent4: #ffd166;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --mono: 'Space Mono', monospace;
+    --display: 'Syne', sans-serif;
+    --body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* GRID NOISE TEXTURE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80vw 60vh at 10% 10%, rgba(76,255,176,0.04) 0%, transparent 60%),
+      radial-gradient(ellipse 60vw 80vh at 90% 80%, rgba(124,106,247,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 80px 5% 60px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+  }
+
+  .header-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent1);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .header-tag::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--accent1);
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(42px, 7vw, 90px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    color: var(--text);
+  }
+
+  h1 .highlight {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--accent2);
+  }
+
+  .header-sub {
+    font-family: var(--body);
+    font-size: 15px;
+    color: var(--muted);
+    margin-top: 20px;
+    max-width: 420px;
+    line-height: 1.7;
+  }
+
+  .contact-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .chip:hover {
+    border-color: var(--accent1);
+    color: var(--accent1);
+  }
+  .chip .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent1);
+    flex-shrink: 0;
+  }
+
+  .header-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: right;
+  }
+
+  .stat-item {
+    font-family: var(--mono);
+  }
+  .stat-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent1);
+    display: block;
+  }
+  .stat-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  nav a {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 16px 20px;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  nav a:hover { color: var(--text); border-bottom-color: var(--accent1); }
+
+  /* ─── SECTION BASE ─── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 5%;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: var(--display);
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 48px;
+    color: var(--text);
+  }
+
+  /* ─── DVA PROJECTS ─── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .project-card {
+    background: var(--card);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .project-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent1), var(--accent2)); }
+  .project-card:nth-child(2)::before { background: linear-gradient(90deg, var(--accent3), var(--accent4)); }
+
+  .project-card:hover { transform: translateY(-4px); }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--border);
+    position: absolute;
+    top: 24px; right: 24px;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .project-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+  .badge-green { background: rgba(79,255,176,0.1); color: var(--accent1); border: 1px solid rgba(79,255,176,0.2); }
+  .badge-red { background: rgba(255,107,107,0.1); color: var(--accent3); border: 1px solid rgba(255,107,107,0.2); }
+
+  .project-title {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .project-sector {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-family: var(--mono);
+  }
+
+  .project-desc {
+    font-size: 14px;
+    color: #9090a8;
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .kpi-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .kpi-name {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 700;
+  }
+
+  .tech-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tech-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 8px;
+  }
+
+  .insights-list {
+    list-style: none;
+    margin-top: 24px;
+  }
+  .insights-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 13px;
+    color: #9090a8;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.6;
+  }
+  .insights-list li:last-child { border-bottom: none; }
+  .insights-list li::before {
+    content: '→';
+    font-family: var(--mono);
+    color: var(--accent1);
+    font-size: 11px;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .project-card:nth-child(2) .insights-list li::before { color: var(--accent3); }
+
+  /* ─── SKILLS ─── */
+  .skills-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .skill-group {
+    background: var(--card);
+    padding: 32px;
+  }
+
+  .skill-group-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 16px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .s-tag {
+    font-size: 12px;
+    font-family: var(--body);
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 10px;
+    transition: all 0.15s;
+  }
+  .s-tag:hover { color: var(--text); border-color: var(--muted); }
+
+  /* ─── EDUCATION ─── */
+  .edu-timeline {
+    display: grid;
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .edu-item {
+    background: var(--card);
+    padding: 32px 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .edu-deg {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .edu-inst {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-family: var(--mono);
+  }
+
+  .edu-meta {
+    text-align: right;
+  }
+
+  .edu-year {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent1);
+    display: block;
+  }
+  .edu-grade {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    display: block;
+    margin-top: 4px;
+  }
+
+  /* ─── SOFT PROJECTS (non-DVA) ─── */
+  .soft-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2px;
+    background: var(--border);
+  }
+
+  .soft-card {
+    background: var(--card);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .soft-card::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(124,106,247,0.05);
+  }
+
+  .soft-title {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .soft-date {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+
+  .soft-desc {
+    font-size: 13px;
+    color: #9090a8;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 48px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-name {
+    font-family: var(--display);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .footer-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  header { animation: fadeUp 0.8s ease both; }
+  section { animation: fadeUp 0.6s ease both; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  @media (max-width: 700px) {
+    header { grid-template-columns: 1fr; }
+    .header-stats { flex-direction: row; text-align: left; }
+    .edu-item { grid-template-columns: 1fr; }
+    .edu-meta { text-align: left; }
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── HEADER ─── -->
+<header>
+  <div>
+    <div class="header-tag">DVA Portfolio · 2024–2026</div>
+    <h1>Omkar<br><span class="highlight">Hadole</span></h1>
+    <p class="header-sub">
+      Aspiring Software Engineer & Data Analytics practitioner. Building real-world applications
+      and data-driven insights — from personal finance models to banking churn intelligence.
+    </p>
+    <div class="contact-chips">
+      <span class="chip"><span class="dot"></span>+91 7498140525</span>
+      <a class="chip" href="mailto:hadole.omkar2024@nst.rishihood.edu.in"><span class="dot"></span>hadole.omkar2024@nst.rishihood.edu.in</a>
+      <a class="chip" href="#" target="_blank"><span class="dot"></span>LinkedIn</a>
+      <a class="chip" href="#" target="_blank"><span class="dot"></span>GitHub</a>
+      <a class="chip" href="#" target="_blank"><span class="dot"></span>LeetCode</a>
+    </div>
+  </div>
+  <div class="header-stats">
+    <div class="stat-item">
+      <span class="stat-num">20K+</span>
+      <span class="stat-label">User Interactions</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">70+</span>
+      <span class="stat-label">LeetCode Problems</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">28K</span>
+      <span class="stat-label">DVA Records Analyzed</span>
+    </div>
+  </div>
+</header>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#dva">DVA Projects</a>
+  <a href="#engineering">Engineering</a>
+  <a href="#skills">Skills</a>
+  <a href="#education">Education</a>
+  <a href="#certs">Certifications</a>
+</nav>
+
+<!-- ─── DVA PROJECTS ─── -->
+<section id="dva">
+  <div class="section-label">Capstone Analytics Work</div>
+  <div class="section-title">DVA Projects</div>
+
+  <div class="projects-grid">
+
+    <!-- PROJECT 1 -->
+    <div class="project-card">
+      <span class="project-num">01</span>
+      <div class="project-badge badge-green">● DVA Capstone 1</div>
+      <div class="project-title">Spending Behavior & Savings Optimization</div>
+      <div class="project-sector">Sector: Personal Finance</div>
+      <p class="project-desc">
+        Analyzed personal finance data across 10,000+ rows to uncover how individuals can
+        optimize discretionary spending and improve savings rates without cutting essential
+        expenses. Dashboards built entirely in Google Sheets with pivot tables and calculated KPIs.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-name">Savings Rate</div>
+          <div class="kpi-val">Desired_Savings ÷ Income</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-name">Expense/Income Ratio</div>
+          <div class="kpi-val">Total Expenses ÷ Income</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-name">Non-Essential Share</div>
+          <div class="kpi-val">(Dining + Entertainment) ÷ Income</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-name">Dataset Size</div>
+          <div class="kpi-val">10,000+ rows</div>
+        </div>
+      </div>
+
+      <ul class="insights-list">
+        <li>Higher non-essential spending strongly correlated with lower savings rate even at similar income levels</li>
+        <li>Small reductions in eating out and entertainment yield disproportionate savings improvement</li>
+        <li>Potential savings opportunity quantified per-category across all individuals</li>
+        <li>Dashboard surfaces income vs. expense, essential vs. non-essential breakdown, and category-level drilldowns</li>
+      </ul>
+
+      <div class="tech-row" style="margin-top: 24px;">
+        <span class="tech-tag">Google Sheets</span>
+        <span class="tech-tag">Pivot Tables</span>
+        <span class="tech-tag">EDA</span>
+        <span class="tech-tag">KPI Design</span>
+        <span class="tech-tag">Data Cleaning</span>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project-card">
+      <span class="project-num">02</span>
+      <div class="project-badge badge-red">● DVA Capstone 2</div>
+      <div class="project-title">Customer Churn Intelligence in Banking</div>
+      <div class="project-sector">Sector: Banking & Financial Services · Group 9</div>
+      <p class="project-desc">
+        Led a 6-member team to analyze ~28,000 customer records in banking to identify
+        behavioral and financial drivers of churn. Built an end-to-end Python ETL pipeline and
+        three interactive Tableau dashboards enabling data-driven retention strategies.
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-name">Dataset Size</div>
+          <div class="kpi-val">~28,000 records</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-name">Dashboards Built</div>
+          <div class="kpi-val">3 Tableau (Public)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-name">Top Churn Predictor</div>
+          <div class="kpi-val">Inactivity Status</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-name">Stat Significance</div>
+          <div class="kpi-val">p &lt; 0.05 (χ²)</div>
+        </div>
+      </div>
+
+      <ul class="insights-list">
+        <li>Inactive customers churn at significantly higher rates — inactivity is the single strongest leading indicator</li>
+        <li>0–2 year tenure band is the highest-risk cohort; first two years are the critical retention window</li>
+        <li>Declining account balances reliably precede churn — automated alerts can enable early intervention</li>
+        <li>High-risk segment classification confirmed as valid targeting criterion via chi-squared testing</li>
+        <li>Customers with both inactive status and low balance form an immediately actionable high-risk cluster</li>
+      </ul>
+
+      <div class="tech-row" style="margin-top: 24px;">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Pandas</span>
+        <span class="tech-tag">Tableau</span>
+        <span class="tech-tag">EDA</span>
+        <span class="tech-tag">Chi-Squared Test</span>
+        <span class="tech-tag">Winsorization</span>
+        <span class="tech-tag">ETL Pipeline</span>
+        <span class="tech-tag">IQR Outliers</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── ENGINEERING PROJECTS ─── -->
+<section id="engineering">
+  <div class="section-label">Software Engineering</div>
+  <div class="section-title">Product Builds</div>
+
+  <div class="soft-grid">
+    <div class="soft-card">
+      <div class="project-badge badge-green" style="margin-bottom:14px;">● Jan 2026</div>
+      <div class="soft-title">ZenovaX</div>
+      <div class="soft-date">React.js · Node.js · Express · Prisma · JWT · Vercel · Google AI API</div>
+      <p class="soft-desc">
+        Full-stack peer-to-peer learning platform with 5+ core modules (sessions, quizzes, coding questions,
+        reviews, resources) and AI-assisted doubt resolution via "Nova". RESTful APIs across 10+ endpoints
+        with role-based access (mentor/student).
+      </p>
+      <div class="tech-row">
+        <span class="tech-tag">TailwindCSS</span>
+        <span class="tech-tag">Prisma ORM</span>
+        <span class="tech-tag">JWT Auth</span>
+        <span class="tech-tag">Google AI</span>
+        <span class="tech-tag">Vercel</span>
+      </div>
+    </div>
+
+    <div class="soft-card">
+      <div class="project-badge badge-red" style="margin-bottom:14px;">● Jan 2025</div>
+      <div class="soft-title">Zenova</div>
+      <div class="soft-date">React · Tailwind CSS · Figma · Google Analytics</div>
+      <p class="soft-desc">
+        Student learning platform for exam and interview prep with mentor-led sessions. Achieved 20K+ page
+        views, 40K+ tracked events, 4m+ avg engagement time, and 2.7 sessions/user. Supported 100+
+        resolved student queries.
+      </p>
+      <div class="tech-row">
+        <span class="tech-tag">20K+ Interactions</span>
+        <span class="tech-tag">Figma UI/UX</span>
+        <span class="tech-tag">GA Analytics</span>
+        <span class="tech-tag">Referral System</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS ─── -->
+<section id="skills">
+  <div class="section-label">Technical Capabilities</div>
+  <div class="section-title">Skills</div>
+
+  <div class="skills-wrapper">
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-tags">
+        <span class="s-tag">TypeScript</span>
+        <span class="s-tag">JavaScript</span>
+        <span class="s-tag">Python</span>
+        <span class="s-tag">SQL</span>
+        <span class="s-tag">HTML</span>
+        <span class="s-tag">CSS</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Data & Analytics</div>
+      <div class="skill-tags">
+        <span class="s-tag">Pandas</span>
+        <span class="s-tag">NumPy</span>
+        <span class="s-tag">Tableau</span>
+        <span class="s-tag">Google Sheets</span>
+        <span class="s-tag">EDA</span>
+        <span class="s-tag">ETL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Frontend</div>
+      <div class="skill-tags">
+        <span class="s-tag">React</span>
+        <span class="s-tag">Next.js</span>
+        <span class="s-tag">Tailwind CSS</span>
+        <span class="s-tag">Figma</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Backend & DB</div>
+      <div class="skill-tags">
+        <span class="s-tag">Node.js</span>
+        <span class="s-tag">Express.js</span>
+        <span class="s-tag">Prisma ORM</span>
+        <span class="s-tag">MySQL</span>
+        <span class="s-tag">MongoDB</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">DevOps & Cloud</div>
+      <div class="skill-tags">
+        <span class="s-tag">Docker</span>
+        <span class="s-tag">AWS</span>
+        <span class="s-tag">GitHub Actions</span>
+        <span class="s-tag">Vercel</span>
+        <span class="s-tag">Linux</span>
+        <span class="s-tag">OAuth 2.0</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">AI & APIs</div>
+      <div class="skill-tags">
+        <span class="s-tag">OpenAI API</span>
+        <span class="s-tag">Google AI</span>
+        <span class="s-tag">Gen AI</span>
+        <span class="s-tag">Postman</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EDUCATION ─── -->
+<section id="education">
+  <div class="section-label">Academic Background</div>
+  <div class="section-title">Education</div>
+
+  <div class="edu-timeline">
+    <div class="edu-item">
+      <div>
+        <div class="edu-deg">B.Tech — Artificial Intelligence</div>
+        <div class="edu-inst">Newton School of Technology, Rishihood University</div>
+      </div>
+      <div class="edu-meta">
+        <span class="edu-year">2024 – 2028</span>
+        <span class="edu-grade">CGPA: 7.076 / 10.0</span>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-deg">Intermediate — Class XII</div>
+        <div class="edu-inst">St Mary's College</div>
+      </div>
+      <div class="edu-meta">
+        <span class="edu-year">2023 – 2024</span>
+        <span class="edu-grade">Grade: 65.83%</span>
+      </div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-deg">Matriculation — Class X</div>
+        <div class="edu-inst">St Mary's School</div>
+      </div>
+      <div class="edu-meta">
+        <span class="edu-year">2021 – 2022</span>
+        <span class="edu-grade">Grade: 76.6%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CERTIFICATIONS ─── -->
+<section id="certs">
+  <div class="section-label">Recognition & Learning</div>
+  <div class="section-title">Certifications</div>
+
+  <div class="soft-grid">
+    <div class="soft-card">
+      <div class="project-badge badge-green" style="margin-bottom:14px;">● Feb 2025</div>
+      <div class="soft-title">AI & ML with Data Science</div>
+      <div class="soft-date">IIT Roorkee e-Summit 2025</div>
+      <p class="soft-desc">Completed practical training in Artificial Intelligence, Machine Learning, and Data Science methodologies.</p>
+    </div>
+    <div class="soft-card">
+      <div class="project-badge badge-red" style="margin-bottom:14px;">● Nov 2024</div>
+      <div class="soft-title">Visual Vortex Hackathon 1.0</div>
+      <div class="soft-date">GDG Rishihood — UI/UX Hackathon</div>
+      <p class="soft-desc">Certificate of Participation in a competitive UI/UX design hackathon, demonstrating design thinking and rapid prototyping skills.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-name">Omkar Hadole</div>
+  <div class="footer-meta">B.Tech AI · Newton School of Technology · 2024–2028</div>
+  <div class="footer-meta" style="font-size:10px;">DVA Portfolio · April 2026</div>
+</footer>
+
+</body>
+</html>
